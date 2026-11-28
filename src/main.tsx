@@ -6,6 +6,7 @@ import {
 import { IonReactRouter } from "@ionic/react-router";
 import { Route, Navigate } from "react-router-dom";
 import MapChallenge from "./Pages/MapChallenge";
+import ApiRequests from "./Pages/ApiRequests"
 
 import { AuthProvider, useAuth } from "./Context/AuthContext";
 import { Login } from "./Pages/Login";
@@ -34,7 +35,7 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 function PublicRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) return <div>Cargando...</div>;
-  return user ? <Navigate to="/maps" replace /> : <>{children}</>;
+  return user ? <Navigate to="/ApiRequests" replace /> : <>{children}</>;
 }
 
 function App() {
@@ -44,9 +45,9 @@ function App() {
         <AuthProvider>
           <IonRouterOutlet>
             <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
-            <Route path="/maps" element={<PrivateRoute><MapChallenge /></PrivateRoute>} />
-            <Route path="/" element={<Navigate to="/maps" replace />} />
-            <Route path="*" element={<Navigate to="/maps" replace />} />
+            <Route path="/ApiRequests" element={<PrivateRoute><ApiRequests /></PrivateRoute>} />
+            <Route path="/" element={<Navigate to="/ApiRequests" replace />} />
+            <Route path="*" element={<Navigate to="/ApiRequests" replace />} />
           </IonRouterOutlet>
         </AuthProvider>
       </IonReactRouter>
