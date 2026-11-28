@@ -5,7 +5,7 @@ import {
 } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
 import { Route, Navigate } from "react-router-dom";
-import MapChallenge from "./Pages/MapChallenge";
+import GifSearch from "./Pages/GifSearch";
 import ApiRequests from "./Pages/ApiRequests"
 
 import { AuthProvider, useAuth } from "./Context/AuthContext";
@@ -45,9 +45,9 @@ function App() {
         <AuthProvider>
           <IonRouterOutlet>
             <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
-            <Route path="/ApiRequests" element={<PrivateRoute><ApiRequests /></PrivateRoute>} />
-            <Route path="/" element={<Navigate to="/ApiRequests" replace />} />
-            <Route path="*" element={<Navigate to="/ApiRequests" replace />} />
+            <Route path="/GifSearch" element={<PrivateRoute><GifSearch /></PrivateRoute>} />
+            <Route path="/" element={<Navigate to="/GifSearch" replace />} />
+            <Route path="*" element={<Navigate to="/GifSearch" replace />} />
           </IonRouterOutlet>
         </AuthProvider>
       </IonReactRouter>
