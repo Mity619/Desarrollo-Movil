@@ -1,6 +1,6 @@
 import { createContext, type ReactNode } from "react";
 import { useAuth } from "../Hooks/useAuth";
-import type { User } from "firebase/auth";
+import type { User } from "@supabase/supabase-js";
 
 type AuthContextType = {
 
